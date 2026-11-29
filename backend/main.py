@@ -34,14 +34,17 @@ def _compute_qty(cooking_amount: str, package_size: str | None) -> int:
     return 1
 
 
-def _best_match(results: list[dict], search_term: str) -> dict:
+def _best_match(results: list[dict], search_term: str, full_name: str = "") -> dict:
     """Pick the most relevant product from search results."""
     if len(results) == 1:
         return results[0]
     term = search_term.lower()
     hits = [r for r in results if term in r["name"].lower()]
     if hits:
-        return min(hits, key=lambda r: len(r["name"]))  # shortest = most specific
+        # Most words shared with the full ingredient name wins ("black pepper" → Black Pepper,
+        # not Bell Peppers); ties go to the shortest name = most specific
+        words = set(re.findall(r"\w+", full_name.lower()))
+        return min(hits, key=lambda r: (-len(words & set(re.findall(r"\w+", r["name"].lower()))), len(r["name"])))
     return results[0]
 
 app = FastAPI(title="FreshMart API")
@@ -182,7 +185,7 @@ async def chat(request: ChatRequest) -> StreamingResponse:
 
             # Category fallback: include ALL matching products so the user sees the full list.
             # Name match or recipe: pick the single best match.
-            candidates = results if category_fallback else [_best_match(results, ingredient.search_term)]
+            candidates = results if category_fallback else [_best_match(results, ingredient.search_term, ingredient.name)]
 
             for product in candidates:
                 real_id = product["id"]

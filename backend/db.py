@@ -23,6 +23,7 @@ _SEED_PRODUCTS = [
     (21, "Heavy Cream",              "Dairy",      2.99,  "carton",  10,  "250 ml"),
     (22, "Mozzarella Cheese",        "Dairy",      3.99,  "ball",    10,  "125 g"),
     (23, "Parmesan Cheese",          "Dairy",      5.99,  "wedge",   10,  "150 g"),
+    (55, "Pecorino Romano Cheese",   "Dairy",      6.49,  "wedge",   10,  "150 g"),
     # Bakery
     (3,  "Sourdough Bread",          "Bakery",     4.49,  "loaf",    10,  "680 g"),
     (24, "Whole Wheat Bread",        "Bakery",     3.49,  "loaf",    10,  "680 g"),
@@ -32,6 +33,7 @@ _SEED_PRODUCTS = [
     (26, "Ground Beef",              "Meat",       6.99,  "lb",      10,  None),
     (27, "Bacon",                    "Meat",       7.49,  "pack",    10,  "200 g"),
     (28, "Pork Chops",               "Meat",       7.99,  "lb",      10,  None),
+    (54, "Guanciale",                "Meat",       6.99,  "pack",    10,  "150 g"),
     # Seafood
     (6,  "Atlantic Salmon",          "Seafood",   12.99,  "lb",       0,  None),
     (29, "Shrimp",                   "Seafood",    9.99,  "lb",      10,  None),
@@ -48,6 +50,8 @@ _SEED_PRODUCTS = [
     (37, "Cherry Tomatoes",          "Vegetables", 3.49,  "punnet",  10,  "250 g"),
     # Pantry
     (10, "Pasta (Penne)",            "Pantry",     1.79,  "box",     10,  "500 g"),
+    (53, "Pasta (Spaghetti)",        "Pantry",     1.79,  "box",     10,  "500 g"),
+    (56, "Black Pepper",             "Pantry",     3.29,  "jar",     10,  "50 g"),
     (11, "Olive Oil (Extra Virgin)", "Pantry",     7.99,  "bottle",  10,  "750 ml"),
     (38, "All-Purpose Flour",        "Pantry",     2.99,  "bag",     10,  "1 kg"),
     (39, "White Sugar",              "Pantry",     2.49,  "bag",     10,  "1 kg"),
