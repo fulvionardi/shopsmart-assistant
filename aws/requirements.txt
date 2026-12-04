@@ -1,0 +1,7 @@
+# Slim pydantic-ai: the full package exceeds Lambda's 250 MB limit.
+# Versions come from backend/uv.lock (see build.sh).
+fastapi
+uvicorn
+pydantic-ai-slim[openai]
+python-dotenv
+libsql-client
